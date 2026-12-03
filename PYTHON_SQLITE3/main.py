@@ -5,14 +5,14 @@ import sqlite3
 def criar_tabela(nome_tabela):
     conexao = sqlite3.connect("banco.db")
     cursor = conexao.cursor()
-    cursor.execute("""
-        CREATE TABLE (?) IF NOT EXISTS (
+    cursor.execute(f"""
+        CREATE TABLE IF NOT EXISTS {nome_tabela} (
         id INTERGER PRIMARY KEY AUTOINCREMENT,
         nome TEXT,
         email TEXT,
-        telefone TEXT)
-    """, (nome_tabela))
-    print("Tabela criada")
+        telefone TEXT);
+    """,)
+    print(f"Tabela {nome_tabela} criada! ")
     conexao.commit()
     conexao.close()
 
@@ -20,7 +20,7 @@ def inserir_info(nome, email, telefone):
     conexao = sqlite3.connect("banco.db")
     cursor = conexao.cursor()
     cursor.execute("""
-        INSERT INTO clientes (nome, email, telefone) VALUES (?, ?, ?)
+        INSERT INTO clientes (nome, email, telefone) VALUES (?, ?, ?);
     """, (nome, email, telefone))
     print("Informações inseridas")
     conexao.commit()
@@ -43,8 +43,6 @@ while True:
         break
     else:
         print("Escolha invalida!")
-
-
 
 
 

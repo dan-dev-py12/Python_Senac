@@ -37,8 +37,9 @@ def atualizar_informacao(ID, curso):
 def deletar_informacao():
     conexao = sqlite3.connect("alunos.db")
     cursor = conexao.cursor()
+    pass
 
 
-#criar_tabela()
-#inserir_informacao("Heloisa", "helomitinho@example.com", "Dev Mobile") 
-atualizar_informacao(2, "Dev Web")
+criar_tabela()
+inserir_informacao("Heloisa", "helomitinho@example.com", "Dev Mobile") 
+#atualizar_informacao(2, "Dev Web")
