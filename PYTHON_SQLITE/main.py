@@ -34,12 +34,27 @@ def atualizar_informacao(ID, curso):
     conexao.commit()
     conexao.close()
 
-def deletar_informacao():
+def deletar_informacao(id):
     conexao = sqlite3.connect("alunos.db")
     cursor = conexao.cursor()
-    pass
+    cursor.execute('DELETE FROM nome_da_tabela WHERE id = (?);',(id))
+    print("Informação Deletada")
+    conexao.commit()
+    conexao.close()
 
+def exibir_informacoes():
+    conexao = sqlite3.connect("meu_banco.db")
+    cursor = conexao.cursor()
+
+    cursor.execute("SELECT * FROM nome_da_tabela")
+
+    for linha in cursor.fetchall():
+        print(linha) 
+  
+    conexao.close()
 
 criar_tabela()
 inserir_informacao("Heloisa", "helomitinho@example.com", "Dev Mobile") 
+exibir_informacoes()
 #atualizar_informacao(2, "Dev Web")
+#deletar_informacao(1)
