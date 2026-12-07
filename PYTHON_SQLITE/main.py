@@ -1,7 +1,14 @@
 import sqlite3
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+#Transforma esse caminho em um caminho absoluto
+#Pega somente o diretório onde está o main.py, retirando o nome do arquivo.
+CAMINHO_BANCO = os.path.join(BASE_DIR, "alunos.db")
+#Junta o diretório com o nome do banco de dados.
 
 def criar_tabela():
-    conexao = sqlite3.connect("alunos.db")
+    conexao = sqlite3.connect(CAMINHO_BANCO)
     cursor = conexao.cursor()
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS alunos (
@@ -16,8 +23,10 @@ def criar_tabela():
 
 
 def inserir_informacao(nome, email, curso):
-    conexao = sqlite3.connect("alunos.db")
+    conexao = sqlite3.connect(CAMINHO_BANCO)
     cursor = conexao.cursor()
+    
+    
     cursor.execute("""
         INSERT INTO alunos (nome, email, curso)
         VALUES (?, ?, ?)
@@ -27,34 +36,125 @@ def inserir_informacao(nome, email, curso):
     conexao.close()
 
 def atualizar_informacao(ID, curso):
-    conexao = sqlite3.connect("alunos.db")
+    conexao = sqlite3.connect(CAMINHO_BANCO)
     cursor = conexao.cursor()
+    
+    cursor.execute("SELECT name FROM sqlite_master WHERE type='table'")
+    print(cursor.fetchall())
+    
     cursor.execute("""UPDATE alunos SET curso = ? WHERE id == ?""", (curso, ID))
     print("Informacoes Atualizadas")
     conexao.commit()
     conexao.close()
 
 def deletar_informacao(id):
-    conexao = sqlite3.connect("alunos.db")
+    conexao = sqlite3.connect(CAMINHO_BANCO)
     cursor = conexao.cursor()
-    cursor.execute('DELETE FROM nome_da_tabela WHERE id = (?);',(id))
+    cursor.execute("DELETE FROM alunos WHERE id = ?", (id,))
     print("Informação Deletada")
     conexao.commit()
     conexao.close()
 
 def exibir_informacoes():
-    conexao = sqlite3.connect("meu_banco.db")
+    conexao = sqlite3.connect(CAMINHO_BANCO)
     cursor = conexao.cursor()
 
-    cursor.execute("SELECT * FROM nome_da_tabela")
+    cursor.execute("SELECT * FROM alunos")
 
     for linha in cursor.fetchall():
         print(linha) 
   
     conexao.close()
 
-criar_tabela()
-inserir_informacao("Heloisa", "helomitinho@example.com", "Dev Mobile") 
+#criar_tabela()
+"""inserir_informacao("João", "joão12@gmail.com", "Design")
+inserir_informacao("Maria", "maria@gmail.com", "Design")
+inserir_informacao("Fernando", "fernando@gmail.com", "Design")
+inserir_informacao("Fernanda", "fernanda@gmail.com", "Design")
+inserir_informacao("Joana", "joana@gmail.com", "Design")
+inserir_informacao("Joaquim", "joaquim@gmail.com", "Design")
+inserir_informacao("James", "james@gmail.com", "Design")
+inserir_informacao("Pedro", "pedro@gmail.com", "Design")
+inserir_informacao("Maria Clara", "mariaclara@gmail.com", "Design")
+inserir_informacao("Maria Luiza", "marialuiza@gmail.com", "Design")
+inserir_informacao("Maria Heloisa", "mariaheloisa@gmail.com", "Design")
+inserir_informacao("Maria Eduarda", "mariaeduarda@gmail.com", "Design")
+inserir_informacao("Mariana", "mariana@gmail.com", "Design")
+inserir_informacao("Maria Julia", "mariajulia@gmail.com", "Design")
+inserir_informacao("Maria Jose", "mariacose@gmail.com", "Design")
+
+
+inserir_informacao("Eduarda", "eduarda@gmail.com", "Dev Web")
+inserir_informacao("Clara", "clara@gmail.com", "Dev Web")
+inserir_informacao("Joana Borges", "joanaborges@gmail.com", "Dev Web")
+inserir_informacao("Paula Borges", "paulaborges@gmail.com", "Dev Web")
+inserir_informacao("Verity Silva", "veritysilva@gmail.com", "Dev Web")
+inserir_informacao("Juliana", "juliana@gmail.com", "Dev Web")
+inserir_informacao("Isabelle Cristina", "isabellecristina@gmail.com", "Dev Web")
+inserir_informacao("Anne Karoline", "annekaroline@gmail.com", "Dev Web")
+inserir_informacao("Anne Beatriz", "annebeatriz@gmail.com", "Dev Web")
+inserir_informacao("Arthur Vinicius", "arthurvinicius@gmail.com", "Dev Web")
+inserir_informacao("Rikelmy Cavalcante", "rikelmycavalcante@gmail.com", "Dev Web")
+inserir_informacao("Eduarda Gomes", "eduardagomes@gmail.com", "Dev Web")
+
+
+inserir_informacao("Mateus Cavalcante", "mateuscavalcante@gmail.com", "Jovem Aprendiz")
+inserir_informacao("Daniel Kennedy", "danielkennedy@gmail.com", "Jovem Aprendiz")
+inserir_informacao("Carlos Daniel", "carlosdaniel@gmail.com", "Jovem Aprendiz")
+inserir_informacao("Joaquim Gomes", "joaquimgomes@gmail.com", "Jovem Aprendiz")
+inserir_informacao("João Augusto", "joaoaugusto@gmail.com", "Jovem Aprendiz")
+inserir_informacao("João Teles", "joãoteles@gmail.com", "Jovem Aprendiz")
+inserir_informacao("Eduarda Teles", "eduardateles@gmail.com", "Jovem Aprendiz")
+
+
+
+inserir_informacao("Eduarda Borges", "eduardaborges@gmail.com", "Dev de Sistemas")
+inserir_informacao("Felipe Gabriel", "felipegabriel@gmail.com", "Dev de Sistemas")
+inserir_informacao("João Gabriel", "joãogabriel@gmail.com", "Dev de Sistemas")
+inserir_informacao("Danielle Silva", "daniellesilva@gmail.com", "Dev de Sistemas")
+inserir_informacao("Danielle Gomes", "daniellegomes@gmail.com", "Dev de Sistemas")
+inserir_informacao("Danielle Borges", "danielleborges@gmail.com", "Dev de Sistemas")
+inserir_informacao("Danielle Vitoria", "daniellevitoria@gmail.com", "Dev de Sistemas")
+inserir_informacao("Maria Vitória", "mariavitória@gmail.com", "Dev de Sistemas")
+inserir_informacao("Gabriela Vitória", "gabrielavitória@gmail.com", "Dev de Sistemas")
+inserir_informacao("Edival Barbosa", "edivalbarbosa@gmail.com", "Dev de Sistemas")
+inserir_informacao("Pedro Henrique", "pedrohenrique@gmail.com", "Dev de Sistemas")
+inserir_informacao("Helio Valter", "heliovalter@gmail.com", "Dev de Sistemas")
+inserir_informacao("Maria Barbosa", "mariabarbosa@gmail.com", "Dev de Sistemas")
+inserir_informacao("Adriana Barbosa", "adrianabarbosa@gmail.com", "Dev de Sistemas")
+inserir_informacao("Samuel Barbosa", "samuelbarbosa@gmail.com", "Dev de Sistemas")
+
+
+inserir_informacao("Dunya Carla", "dunyacarla@gmail.com", "Corte e Costura")
+inserir_informacao("Claudia Cavalcante", "claudiacavalcante@gmail.com", "Corte e Costura")
+inserir_informacao("Vitor Hock", "vitorhock@gmail.com", "Corte e Costura")
+inserir_informacao("Adreza Santos", "adrezasantos@gmail.com", "Corte e Costura")
+inserir_informacao("Joana Darque", "joanadarque@gmail.com", "Corte e Costura")
+inserir_informacao("Collen Hoover", "collenhoover@gmail.com", "Corte e Costura")
+inserir_informacao("Jane Doe", "janedoe@gmail.com", "Corte e Costura")
+inserir_informacao("Arbert Ainsten", "arbertainsten@gmail.com", "Corte e Costura")
+inserir_informacao("Nicolas tesla", "nicolastesla@gmail.com", "Corte e Costura")
+inserir_informacao("Dom. Pedro i", "dompedroi@gmail.com", "Corte e Costura")
+inserir_informacao("Dom. Pedro ii", "dompedroii@gmail.com", "Corte e Costura")
+inserir_informacao("Dom. Pedro iii", "dompedroiii@gmail.com", "Corte e Costura")
+inserir_informacao("Dom. Pedro iv", "dompedroiv@gmail.com", "Corte e Costura")
+inserir_informacao("Dom. Pedro v", "dompedrov@gmail.com", "Corte e Costura")
+inserir_informacao("Lady Baggy", "ladybaggy@gmail.com", "Corte e Costura")
+inserir_informacao("Cat Noir", "catnoir@gmail.com", "Corte e Costura")
+
+
+inserir_informacao("Nadia Chamak", "nadiachamak@gmail.com", "Redes de Computadores")
+inserir_informacao("Cloe Borjoa", "cloeborjoa@gmail.com", "Redes de Computadores")
+inserir_informacao("Júlio César", "juliocesar@gmail.com", "Redes de Computadores")
+inserir_informacao("Marcelo Santos", "marcelosantos@gmail.com", "Redes de Computadores")
+inserir_informacao("Carlos Silva", "carlossilva@gmail.com", "Redes de Computadores")
+inserir_informacao("John Doe", "johndoe@gmail.com", "Redes de Computadores")
+inserir_informacao("Joni Doe", "jonidoe@gmail.com", "Redes de Computadores")
+inserir_informacao("Jim Beam", "jimbeam@gmail.com", "Redes de Computadores")
+inserir_informacao("Jose Claudio", "joseclaudio@gmail.com", "Redes de Computadores")
+"""
+
+
 exibir_informacoes()
 #atualizar_informacao(2, "Dev Web")
-#deletar_informacao(1)
+#deletar_informacao(4)
