@@ -66,6 +66,23 @@ def exibir_informacoes():
   
     conexao.close()
 
+def buscar_aluno(id):
+    conexao = sqlite3.connect(CAMINHO_BANCO)
+    cursor = conexao.cursor
+    cursor.execute(zip)
+
+
+
+
+"""
+Receba um ID como parâmetro.
+Procure o aluno correspondente.
+Exiba todas as informações do aluno.
+Caso não exista, mostre uma mensagem informando.
+"""
+
+
+
 #criar_tabela()
 """inserir_informacao("João", "joão12@gmail.com", "Design")
 inserir_informacao("Maria", "maria@gmail.com", "Design")
@@ -155,6 +172,5 @@ inserir_informacao("Jose Claudio", "joseclaudio@gmail.com", "Redes de Computador
 """
 
 
-exibir_informacoes()
 #atualizar_informacao(2, "Dev Web")
-#deletar_informacao(4)
+#exibir_informacoes()
