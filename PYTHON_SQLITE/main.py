@@ -158,7 +158,6 @@ def atualizar_email(ID, email):
     else:
         print("Email atualizado com sucesso!!")
 
-
 def deletar_por_curso(curso):
     conexao = sqlite3.connect(CAMINHO_BANCO)
     cursor = conexao.cursor()
@@ -168,16 +167,58 @@ def deletar_por_curso(curso):
     conexao.commit()
     conexao.close()
 
+def verificar_email(email):
+    conexao = sqlite3.connect(CAMINHO_BANCO)
+    cursor = conexao.cursor()
+    cursor.execute("SELECT * FROM alunos WHERE email = ?", (email,))
+    aluno = cursor.fetchone()
+    if aluno:
+        return True
+    else:
+        return False
 
+def gerar_relatorio():
+    conexao = sqlite3.connect(CAMINHO_BANCO)
+    cursor = conexao.cursor()
 
+    # Quantidade total de alunos
+    cursor.execute("SELECT COUNT(*) FROM alunos")
+    total_alunos = cursor.fetchone()[0]
+
+    # Quantidade de cursos diferentes
+    cursor.execute("SELECT COUNT(DISTINCT curso) FROM alunos")
+    total_cursos = cursor.fetchone()[0]
+
+    # Curso com maior número de alunos
+    cursor.execute("SELECT curso, COUNT(*) as quantidade FROM alunos GROUP BY curso ORDER BY quantidade DESC LIMIT 1")
+    curso_mais_alunos = cursor.fetchone()
+
+    # Quantidade de alunos por curso
+    cursor.execute("SELECT curso, COUNT(*) as quantidade FROM alunos GROUP BY curso")
+    alunos_por_curso = cursor.fetchall()
+
+    print(f"Quantidade total de alunos: {total_alunos}")
+    print(f"Quantidade de cursos diferentes: {total_cursos}")
+    
+    if curso_mais_alunos:
+        print(f"Curso com maior número de alunos: {curso_mais_alunos[0]} ({curso_mais_alunos[1]} alunos)")
+    
+    print("Quantidade de alunos por curso:")
+    for curso, quantidade in alunos_por_curso:
+        print(f"{curso}: {quantidade} alunos")
+
+    conexao.close()
 """
-8. Excluir alunos por curso
-Intermediário
+11. Relatório de alunos
+Desafio
 
-Crie deletar_por_curso(curso).
-- Receba o nome do curso.
-- Exclua todos os alunos matriculados nele.
-- Informe quantos registros foram excluídos.
+Crie gerar_relatorio().
+
+O relatório deverá mostrar:
+- Quantidade total de alunos.
+- Quantidade de cursos diferentes.
+- Curso com maior número de alunos.
+- Quantidade de alunos por curs
 """
 
 
@@ -192,11 +233,10 @@ Crie deletar_por_curso(curso).
 #contar_alunos()
 #contar_alunos_por_curso()
 #atualizar_email(1, "vitor1206@gmail.com")
-deletar_por_curso("Teste")
-
-
-
-
+#deletar_por_curso("Teste")
+#res = verificar_email("vitor1206@gmail.com")
+#print(res)
+gerar_relatorio()
 
 
 
