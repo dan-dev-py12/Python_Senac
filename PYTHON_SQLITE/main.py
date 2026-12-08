@@ -139,16 +139,28 @@ def contar_alunos():
         print("Nenhum aluno cadastrado!")
     conexao.close()
 
-
-
+def contar_alunos_por_curso():
+    conexao = sqlite3.connect(CAMINHO_BANCO)
+    cursor = conexao.cursor()
+    cursor.execute("SELECT curso, COUNT(*) FROM alunos GROUP BY curso")
+    resultados = cursor.fetchall()
+    total_alunos = sum(quantidade for _, quantidade in resultados)
+    print(f"Total de alunos cadastrados: {total_alunos}")
+    for curso, quantidade in resultados:
+        print(f"{curso} : {quantidade} alunos")
+    conexao.close()
 
 """
-5. Contar alunos cadastrados
+6. Contar alunos por curso
 Intermediário
 
-Crie contar_alunos().
-- Retorne a quantidade total de alunos.
-- Utilize COUNT().
+Crie contar_alunos_por_curso().
+- Mostre quantos alunos existem em cada curso.
+- Utilize GROUP BY e COUNT().
+Exemplo de resultado:
+Python: 25 alunos
+Java: 30 alunos
+Dev Web: 40 alunos
 """
 
 
@@ -160,7 +172,8 @@ Crie contar_alunos().
 #buscar_por_curso("Dev")
 #ordenar_alunos()
 #listar_cursos()
-contar_alunos()
+#contar_alunos()
+contar_alunos_por_curso()
 
 
 
