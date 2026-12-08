@@ -118,16 +118,37 @@ def ordenar_alunos():
         print("Nenhum aluno encontrado.")
     conexao.close()
 
+def listar_cursos():
+    conexao = sqlite3.connect(CAMINHO_BANCO)
+    cursor = conexao.cursor()
+    cursor.execute("SELECT DISTINCT curso FROM alunos")
+    cursos = cursor.fetchall()
+    print("----- Cursos Disponíveis -----")
+    for curso in cursos:
+        print(f"Curso: {curso[0]}")
+    conexao.close()
+
+def contar_alunos():
+    conexao = sqlite3.connect(CAMINHO_BANCO)
+    cursor = conexao.cursor()
+    cursor.execute("SELECT COUNT(*) FROM alunos")
+    total_alunos = cursor.fetchall()
+    for aluno in total_alunos:
+        print(f" Total de alunos cadastrados: {aluno[0]}")
+    if not total_alunos:
+        print("Nenhum aluno cadastrado!")
+    conexao.close()
+
 
 
 
 """
-Ordenar alunos alfabeticamente
-Fácil
+5. Contar alunos cadastrados
+Intermediário
 
-Crie ordenar_alunos().
-- Exiba todos os alunos em ordem alfabética.
-- Utilize ORDER BY.
+Crie contar_alunos().
+- Retorne a quantidade total de alunos.
+- Utilize COUNT().
 """
 
 
@@ -137,7 +158,9 @@ Crie ordenar_alunos().
 #exibir_informacoes()
 #buscar_por_nome("Dan")
 #buscar_por_curso("Dev")
-ordenar_alunos()
+#ordenar_alunos()
+#listar_cursos()
+contar_alunos()
 
 
 
