@@ -60,19 +60,22 @@ def exibir_informacoes():
     cursor = conexao.cursor()
 
     cursor.execute("SELECT * FROM alunos")
-
-    for linha in cursor.fetchall():
-        print(linha) 
-  
+    alunos = cursor.fetchall()
+    for aluno in alunos:
+        print(f"ID: {aluno[0]}, Nome: {aluno[1]}, Email: {aluno[2]}, Curso: {aluno[3]}")
+        print("-" * 90)
     conexao.close()
 
 def buscar_aluno(id):
     conexao = sqlite3.connect(CAMINHO_BANCO)
-    cursor = conexao.cursor
-    cursor.execute(zip)
-
-
-
+    cursor = conexao.cursor()
+    cursor.execute("SELECT * FROM alunos WHERE id = ?", (id,))
+    aluno = cursor.fetchone()
+    if aluno:
+        print(f"ID: {aluno[0]}, Nome: {aluno[1]}, Email: {aluno[2]}, Curso: {aluno[3]}")
+    else:
+        print("Aluno não encontrado.")
+    conexao.close()
 
 """
 Receba um ID como parâmetro.
@@ -84,6 +87,28 @@ Caso não exista, mostre uma mensagem informando.
 
 
 #criar_tabela()
+#atualizar_informacao(2, "Dev Web")
+exibir_informacoes()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 """inserir_informacao("João", "joão12@gmail.com", "Design")
 inserir_informacao("Maria", "maria@gmail.com", "Design")
 inserir_informacao("Fernando", "fernando@gmail.com", "Design")
@@ -170,7 +195,3 @@ inserir_informacao("Joni Doe", "jonidoe@gmail.com", "Redes de Computadores")
 inserir_informacao("Jim Beam", "jimbeam@gmail.com", "Redes de Computadores")
 inserir_informacao("Jose Claudio", "joseclaudio@gmail.com", "Redes de Computadores")
 """
-
-
-#atualizar_informacao(2, "Dev Web")
-#exibir_informacoes()
