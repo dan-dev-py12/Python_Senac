@@ -35,12 +35,10 @@ def inserir_informacao(nome, email, curso):
     conexao.commit()
     conexao.close()
 
-def atualizar_informacao(ID, curso):
+def atualizar_curso(ID, curso):
     conexao = sqlite3.connect(CAMINHO_BANCO)
     cursor = conexao.cursor()
     
-    cursor.execute("SELECT name FROM sqlite_master WHERE type='table'")
-    print(cursor.fetchall())
     
     cursor.execute("""UPDATE alunos SET curso = ? WHERE id == ?""", (curso, ID))
     print("Informacoes Atualizadas")
@@ -150,17 +148,36 @@ def contar_alunos_por_curso():
         print(f"{curso} : {quantidade} alunos")
     conexao.close()
 
+def atualizar_email(ID, email):
+    conexao = sqlite3.connect(CAMINHO_BANCO)
+    cursor = conexao.cursor()
+    cursor.execute("UPDATE alunos SET email = ? WHERE id = ?",(email, ID))
+    conexao.commit()
+    if cursor.rowcount == 0:
+        print("aluno nao encontrado.")
+    else:
+        print("Email atualizado com sucesso!!")
+
+
+def deletar_por_curso(curso):
+    conexao = sqlite3.connect(CAMINHO_BANCO)
+    cursor = conexao.cursor()
+    cursor.execute("DELETE FROM alunos WHERE curso = ?", (curso,))
+    registros_excluidos = cursor.rowcount
+    print(f"{registros_excluidos} registros foram excluidos do curso: {curso}.")
+    conexao.commit()
+    conexao.close()
+
+
+
 """
-6. Contar alunos por curso
+8. Excluir alunos por curso
 Intermediário
 
-Crie contar_alunos_por_curso().
-- Mostre quantos alunos existem em cada curso.
-- Utilize GROUP BY e COUNT().
-Exemplo de resultado:
-Python: 25 alunos
-Java: 30 alunos
-Dev Web: 40 alunos
+Crie deletar_por_curso(curso).
+- Receba o nome do curso.
+- Exclua todos os alunos matriculados nele.
+- Informe quantos registros foram excluídos.
 """
 
 
@@ -173,7 +190,9 @@ Dev Web: 40 alunos
 #ordenar_alunos()
 #listar_cursos()
 #contar_alunos()
-contar_alunos_por_curso()
+#contar_alunos_por_curso()
+#atualizar_email(1, "vitor1206@gmail.com")
+deletar_por_curso("Teste")
 
 
 
@@ -192,9 +211,14 @@ contar_alunos_por_curso()
 
 
 
-
-
-"""inserir_informacao("João", "joão12@gmail.com", "Design")
+"""
+inserir_informacao("João", "joão12@gmail.com", "Teste")
+inserir_informacao("Maria", "maria@gmail.com", "Teste")
+inserir_informacao("Fernando", "fernando@gmail.com", "Teste")
+inserir_informacao("Fernanda", "fernanda@gmail.com", "Teste")
+inserir_informacao("Joana", "joana@gmail.com", "Teste")
+inserir_informacao("Joaquim", "joaquim@gmail.com", "Teste")
+inserir_informacao("João", "joão12@gmail.com", "Design")
 inserir_informacao("Maria", "maria@gmail.com", "Design")
 inserir_informacao("Fernando", "fernando@gmail.com", "Design")
 inserir_informacao("Fernanda", "fernanda@gmail.com", "Design")
