@@ -77,18 +77,67 @@ def buscar_aluno(id):
         print("Aluno não encontrado.")
     conexao.close()
 
+def buscar_por_nome(nome):
+    cont = 0
+    conexao = sqlite3.connect(CAMINHO_BANCO)
+    cursor = conexao.cursor()
+    cursor.execute("SELECT * FROM alunos WHERE nome LIKE ?",(f"%{nome}%",))
+    alunos = cursor.fetchall()
+    for aluno in alunos:
+        print(f"ID: {aluno[0]}, Nome: {aluno[1]}, Email: {aluno[2]}, Curso: {aluno[3]}")
+        print("-" * 90)
+        cont += 1
+    if not alunos:
+        print("Nenhum aluno encontrado com esse nome.")
+    print(f"Total de alunos encontrados: {cont}")
+    conexao.close()
+
+def buscar_por_curso(curso):
+    cont = 0
+    conexao = sqlite3.connect(CAMINHO_BANCO)
+    cursor = conexao.cursor()
+    cursor.execute("SELECT * FROM alunos WHERE curso LIKE ?",(f"%{curso}%",))
+    alunos = cursor.fetchall()
+    for aluno in alunos:
+        print(f"ID: {aluno[0]} | Nome: {aluno[1]} | Email: {aluno[2]} | Curso: {aluno[3]}")
+        cont += 1
+    if not alunos:
+        print("Nenhum aluno encontrado nesse curso.")
+    print(f"Total de alunos encontrados: {cont}")
+    conexao.close()
+
+def ordenar_alunos():
+    conexao = sqlite3.connect(CAMINHO_BANCO)
+    cursor = conexao.cursor()
+    cursor.execute("SELECT * FROM alunos ORDER BY nome ASC")
+    alunos = cursor.fetchall()
+    for aluno in alunos:
+        print(f"ID: {aluno[0]} | Nome: {aluno[1]} | Email: {aluno[2]} | Curso: {aluno[3]}")
+        print("-" * 90)
+    if not alunos:
+        print("Nenhum aluno encontrado.")
+    conexao.close()
+
+
+
+
 """
-Receba um ID como parâmetro.
-Procure o aluno correspondente.
-Exiba todas as informações do aluno.
-Caso não exista, mostre uma mensagem informando.
+Ordenar alunos alfabeticamente
+Fácil
+
+Crie ordenar_alunos().
+- Exiba todos os alunos em ordem alfabética.
+- Utilize ORDER BY.
 """
 
 
 
 #criar_tabela()
 #atualizar_informacao(2, "Dev Web")
-exibir_informacoes()
+#exibir_informacoes()
+#buscar_por_nome("Dan")
+#buscar_por_curso("Dev")
+ordenar_alunos()
 
 
 
