@@ -208,18 +208,6 @@ def gerar_relatorio():
         print(f"{curso}: {quantidade} alunos")
 
     conexao.close()
-"""
-11. Relatório de alunos
-Desafio
-
-Crie gerar_relatorio().
-
-O relatório deverá mostrar:
-- Quantidade total de alunos.
-- Quantidade de cursos diferentes.
-- Curso com maior número de alunos.
-- Quantidade de alunos por curs
-"""
 
 
 
