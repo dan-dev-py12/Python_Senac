@@ -290,9 +290,9 @@ def menu():
 
 #criar_banco()
 #cadastrar_produto()
-listar_produto()
+#listar_produto()
 #buscar_produto()
 #atualizar_produto()
 #excluir_produto()
 #estoque_baixo()
-#menu()
+menu()
